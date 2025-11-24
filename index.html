@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial | Factorial & Tiago Cunha Lda</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js para gráficos (opcional) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #FF355E;
+            --color-secondary: #07A2AD;
+            --color-tertiary: #FFB940;
+            --color-dark: #25253D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 450px;
+        }
+        
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 350px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 50vh;
+                max-height: 400px;
+            }
+        }
+        
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-200 hover:text-stone-900 transition-colors;
+        }
+        
+        .nav-link.active {
+            @apply text-white hover:text-white;
+            background-color: var(--color-primary);
+        }
+        
+        .nav-link.active:hover {
+            background-color: #e02e52;
+        }
+        
+        .tab-link {
+            @apply px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200;
+        }
+        
+        .tab-link.active {
+            @apply border-b-4 text-white;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        .tab-link:not(.active) {
+            @apply text-stone-500 hover:text-stone-800;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- HERO SECTION / CTA INICIAL -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Tiago Cunha Lda: transforme o caos do dia-a-dia em gestão organizada.
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-white/90 font-medium mb-8">
+                    Solução completa de RH para o mercado português começa aqui.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#resumo" class="group relative px-8 py-4 bg-white text-stone-900 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300" style="color: var(--color-primary);">
+                    <span class="relative z-10">Ver Proposta Completa</span>
+                    <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);"></div>
+                </a>
+                
+                <a href="#dores-solucoes" class="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-stone-900 transition-all duration-300">
+                    Conhecer Soluções
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="mt-16 animate-bounce">
+                <a href="#resumo" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
+                    <span class="text-sm mb-2">Deslize para ver mais</span>
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="bg-white backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-xl font-bold" style="color: var(--color-primary);">
+                        Factorial <span class="text-stone-600">& Tiago Cunha Lda</span>
+                    </h1>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-4 sm:items-center">
+                    <a href="#resumo" class="nav-link active" data-nav-link>Resumo</a>
+                    <a href="#dores-solucoes" class="nav-link" data-nav-link>Dores & Soluções</a>
+                    <a href="#custos" class="nav-link" data-nav-link>Custos</a>
+                    <a href="#escopo" class="nav-link" data-nav-link>Âmbito & Cronograma</a>
+                    <a href="#proximos-passos" class="nav-link" data-nav-link>Próximos Passos</a>
+                </div>
+                
+                <!-- Menu Mobile -->
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-500">
+                        <span class="sr-only">Abrir menu principal</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Menu Mobile Expandido -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#resumo" class="block nav-link active" data-nav-link>Resumo</a>
+                <a href="#dores-solucoes" class="block nav-link" data-nav-link>Dores & Soluções</a>
+                <a href="#custos" class="block nav-link" data-nav-link>Custos</a>
+                <a href="#escopo" class="block nav-link" data-nav-link>Âmbito & Cronograma</a>
+                <a href="#proximos-passos" class="block nav-link" data-nav-link>Próximos Passos</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- SEÇÃO 1: RESUMO EXECUTIVO -->
+        <section id="resumo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Resumo Executivo e Impacto Financeiro</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta apresenta a solução Factorial para transformar a gestão de RH da <strong>Tiago Cunha Lda</strong>, 
+                organizando o dia-a-dia descrito como "loucura", automatizando processos manuais e trazendo controlo e análise 
+                para os <strong>350 colaboradores</strong> em Portugal e unidades no estrangeiro, no sector de produção de tintas líquidas e em pó.
+            </p>
+            
+            <!-- Cards de Destaque -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Investimento Mensal -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Investimento Mensal</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-primary);">€ 6.714</p>
+                    <p class="text-sm text-stone-600 mt-2">350 colaboradores + Recrutamento ilimitado</p>
+                </div>
+                
+                <!-- Card 2: Colaboradores -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Base de Colaboradores</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-secondary);">350</p>
+                    <p class="text-sm text-stone-600 mt-2">Em Portugal + unidades no estrangeiro</p>
+                </div>
+                
+                <!-- Card 3: ROI -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Economia de Tempo</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-tertiary);">80%</p>
+                    <p class="text-sm text-stone-600 mt-2">Redução em processos manuais</p>
+                </div>
+            </div>
+            
+            <!-- Alerta sobre Situação Crítica -->
+            <div class="mt-8 bg-red-50 p-6 rounded-2xl shadow-lg border-l-4" style="border-color: var(--color-primary);">
+                <h3 class="text-xl font-bold mb-3" style="color: var(--color-primary);">⚠️ Situação Crítica: Dia-a-dia como Loucura</h3>
+                <p class="text-stone-700 mb-2">
+                    A Tiago Cunha Lda enfrenta desafios significativos: <strong>picagem de ponto manual na parte fabril</strong>, 
+                    <strong>recrutamento desorganizado via LinkedIn</strong> gerido pelos responsáveis de departamento, 
+                    <strong>avaliações de desempenho sem análise final</strong>, e <strong>gestão de formações manual</strong> que já resultou 
+                    em pagamentos indevidos por falta de registo.
+                </p>
+                <p class="text-stone-700">
+                    A Factorial resolve isto com <strong>controlo de assiduidade automatizado</strong>, <strong>recrutamento centralizado</strong>, 
+                    <strong>análise de desempenho com relatórios</strong> e <strong>gestão de formações com registo automático</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: DORES E SOLUÇÕES -->
+        <section id="dores-solucoes" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Dores da Tiago Cunha Lda e Como Resolvemos</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Identificámos as principais dores da Tiago Cunha Lda e como a Factorial resolve cada uma delas de forma prática e eficiente.
+            </p>
+
+            <div class="space-y-6">
+                <!-- DOR 1: Picagem de Ponto -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">1</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Picagem de Ponto Manual na Parte Fabril</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Processo manual de controlo de assiduidade na parte fabril, sujeito a erros, 
+                                        atrasos no processamento e falta de visibilidade em tempo real.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Trabalho manual repetitivo, risco de erros no registo de horas, 
+                                        dificuldade em gerir horários e ausências, e atrasos no processamento de salários.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Controlo de assiduidade digital com geolocalização</li>
+                                        <li>• Picagem de ponto pelo telemóvel ou terminal</li>
+                                        <li>• Registo automático de horas trabalhadas</li>
+                                        <li>• Gestão de horários e turnos flexível</li>
+                                        <li>• Relatórios automáticos de assiduidade</li>
+                                        <li>• Integração com processamento de salários</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 2: Recrutamento Desorganizado -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">2</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Recrutamento Desorganizado via LinkedIn</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Anúncios em LinkedIn geridos directamente pelos responsáveis de cada departamento, 
+                                        sem centralização, sem triagem adequada e sem visibilidade para a equipa de RH.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Falta de controlo sobre o processo de recrutamento, 
+                                        candidaturas perdidas, duplicação de esforços e dificuldade em acompanhar o pipeline de recrutamento.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Página de carreiras profissional centralizada</li>
+                                        <li>• Integração nativa com LinkedIn</li>
+                                        <li>• Triagem automatizada com IA</li>
+                                        <li>• Banco de candidatos organizado e pesquisável</li>
+                                        <li>• Pipeline de recrutamento visível para todos</li>
+                                        <li>• Colaboração entre RH e gestores de departamento</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 3: Avaliação de Desempenho -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">3</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Avaliação de Desempenho sem Finalidade</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Realizam questionários sobre feedback de condições e cargo, mas sentem que não têm 
+                                        uma finalidade ou análise final. Os dados ficam sem ser utilizados para melhorias.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Perda de tempo em processos sem resultado, falta de insights 
+                                        para melhorias, desmotivação dos colaboradores e ausência de plano de acção baseado em dados.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Questionários de avaliação estruturados</li>
+                                        <li>• Análise automática de resultados com relatórios</li>
+                                        <li>• Dashboards com insights acionáveis</li>
+                                        <li>• Plano de acção baseado em feedback</li>
+                                        <li>• Acompanhamento de melhorias ao longo do tempo</li>
+                                        <li>• Comparação de resultados entre departamentos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 4: Gestão de Formações -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">4</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Gestão de Formações Manual e Sem Registo</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Colega da qualidade anda atrás das pessoas a perguntar se fizeram formação e qual. 
+                                        Já aconteceu a empresa ter que pagar aos colaboradores horas de formação por falta de registo.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Trabalho manual massivo, risco de pagamentos indevidos, 
+                                        falta de controlo sobre formações obrigatórias, e impossibilidade de comprovar formações realizadas.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Registo automático de formações realizadas</li>
+                                        <li>• Controlo de formações obrigatórias por cargo</li>
+                                        <li>• Alertas automáticos para formações em falta</li>
+                                        <li>• Histórico completo de formações por colaborador</li>
+                                        <li>• Relatórios de conformidade para auditorias</li>
+                                        <li>• Eliminação de pagamentos indevidos por falta de registo</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: CUSTOS -->
+        <section id="custos" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Estrutura de Custos da Factorial</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                A nossa precificação é transparente e flexível, adaptada às necessidades específicas da Tiago Cunha Lda 
+                com 350 colaboradores em Portugal e unidades no estrangeiro.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Gráfico de Custos (Opcional) -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold text-center mb-6">Composição do Custo Mensal</h3>
+                    <div class="chart-container-sm">
+                        <canvas id="priceBreakdownChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Cards de Informação -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Custo Total Mensal</h3>
+                        <p class="text-3xl font-bold text-stone-800">€ 6.714,40</p>
+                        <p class="text-sm text-stone-600">350 colaboradores + Recrutamento ilimitado</p>
+                    </div>
+                    
+                    <div class="text-white p-6 rounded-2xl shadow-lg" style="background-color: var(--color-primary);">
+                        <h3 class="text-lg font-medium mb-2" style="color: #f0f9ff;">Módulo Completo</h3>
+                        <p class="text-4xl font-bold">€ 6.714,40</p>
+                        <p class="text-lg font-medium" style="color: #f0f9ff;">350 colaboradores</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Modelo Flexível</h3>
+                        <p class="text-xl font-bold text-stone-800">Por Colaborador</p>
+                        <p class="text-sm text-stone-600">Ajuste conforme crescimento</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhamento de Custos -->
+            <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: var(--color-primary);">Detalhamento de Custos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <!-- Item de Custo 1: Módulos por colaborador -->
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Employee Platform / Core (350 × €1.7)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 595</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Time-off (350 × €4.3)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 1.505</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Time Tracking (350 × €4.3)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 1.505</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Performance (350 × €4.5)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 1.575</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Trainings (350 × €2.8)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 980</span>
+                        </div>
+                        
+                        <!-- Item de Custo 2: Fixo -->
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Recruitment (Unlimited)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">€ 554,40</span>
+                        </div>
+                        
+                        <!-- Detalhamento -->
+                        <div class="p-3 bg-stone-50 rounded-lg">
+                            <p class="text-xs text-stone-600 mb-1">Inclui: Controlo de assiduidade, recrutamento ilimitado, avaliação de desempenho, gestão de formações, documentos, assinatura electrónica, relatórios e análises</p>
+                            <p class="text-sm font-medium text-stone-700">Base de 350 colaboradores em Portugal</p>
+                        </div>
+                        
+                        <!-- Total -->
+                        <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg border-2" style="border-color: var(--color-secondary);">
+                            <span class="font-bold text-stone-800">Total mensal:</span>
+                            <span class="font-bold text-2xl" style="color: var(--color-secondary);">€ 6.714,40</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Box de Flexibilidade -->
+                        <div class="p-4 rounded-lg bg-green-50 border-l-4" style="border-color: var(--color-secondary);">
+                            <p class="font-semibold text-stone-800 mb-1">Flexibilidade para Crescimento:</p>
+                            <p class="text-sm text-stone-600">Possibilidade de ajustar base de colaboradores conforme crescimento, incluindo unidades no estrangeiro</p>
+                        </div>
+                        
+                        <!-- Box de Economia -->
+                        <div class="p-4 rounded-lg" style="background-color: #f0f9ff; border: 2px solid var(--color-primary);">
+                            <p class="text-sm font-semibold text-stone-800 mb-2">Economia de Tempo e Custos:</p>
+                            <ul class="text-sm text-stone-600 space-y-1">
+                                <li>• Elimina trabalho manual de gestão de formações</li>
+                                <li>• Reduz 80% do tempo em processos de recrutamento</li>
+                                <li>• Automatiza controlo de assiduidade</li>
+                                <li>• Evita pagamentos indevidos por falta de registo</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Box de ROI -->
+                        <div class="p-4 rounded-lg bg-yellow-50 border-l-4" style="border-color: var(--color-tertiary);">
+                            <p class="font-semibold text-stone-800 mb-2">Retorno sobre Investimento:</p>
+                            <p class="text-sm text-stone-600">Com a economia de tempo e eliminação de erros, o investimento compensa rapidamente, permitindo que a equipa de RH se foque em actividades estratégicas.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Observações Importantes -->
+                <div class="mt-6 p-4 bg-yellow-50 border-l-4 rounded-lg" style="border-color: var(--color-tertiary);">
+                    <p class="text-sm font-semibold text-stone-800 mb-2">Observações Importantes:</p>
+                    <ul class="text-sm text-stone-600 space-y-1">
+                        <li>• Preço baseado em 350 colaboradores em Portugal. Unidades no estrangeiro podem ter precificação específica</li>
+                        <li>• Inclui todos os módulos: Employee Platform/Core, Time-off, Time Tracking, Performance, Trainings e Recruitment (ilimitado)</li>
+                        <li>• Recruitment é valor fixo (€ 554,40/mês) independente do número de vagas</li>
+                        <li>• Possibilidade de acesso partilhado para diferentes departamentos (qualidade, operacional, etc.)</li>
+                        <li>• Suporte e formação incluídos durante a implementação</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: ESCOPO E CRONOGRAMA -->
+        <section id="escopo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Âmbito & Cronograma de Implementação</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta inclui módulos específicos para resolver as dores da Tiago Cunha Lda: controlo de assiduidade, 
+                recrutamento centralizado, avaliação de desempenho com análise e gestão de formações automatizada.
+            </p>
+            
+            <!-- Tabs de Navegação -->
+            <div class="border-b border-stone-300 mb-6">
+                <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+                    <button class="tab-link active" data-tab-target="#tab-modulos">Módulos Incluídos</button>
+                    <button class="tab-link" data-tab-target="#tab-detalhado">Descritivo Detalhado</button>
+                    <button class="tab-link" data-tab-target="#tab-cronograma">Cronograma Executivo</button>
+                </nav>
+            </div>
+
+            <!-- Tab 1: Módulos Incluídos -->
+            <div id="tab-modulos" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Módulo: Assiduidade -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Controlo de Assiduidade</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Picagem de ponto digital</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Geolocalização</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Gestão de horários</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Relatórios automáticos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Integração com salários</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Recrutamento -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Recrutamento</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Página de carreiras</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Integração LinkedIn</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Triagem com IA</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Pipeline centralizado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Colaboração entre equipas</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Avaliação de Desempenho -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Avaliação de Desempenho</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Questionários estruturados</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Análise automática</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Dashboards com insights</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Plano de acção</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Acompanhamento contínuo</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Gestão de Formações -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Gestão de Formações</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Registo automático</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Controlo de obrigatórias</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Alertas automáticos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Histórico completo</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Relatórios de conformidade</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Documentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Gestão de Documentos</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Organização automática</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Assinatura electrónica</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Controlo de vencimentos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Armazenamento seguro</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Busca rápida</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Relatórios e Análises -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Relatórios e Análises</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Dashboards personalizados</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Análises de tendências</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Exportação de dados</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Relatórios automáticos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Insights acionáveis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Descritivo Detalhado -->
+            <div id="tab-detalhado" class="tab-panel hidden">
+                <div class="space-y-8">
+                    <!-- Controlo de Assiduidade Detalhado -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Módulo de Controlo de Assiduidade</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Solução completa para automatizar a picagem de ponto na parte fabril:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Picagem de Ponto Digital</h4>
+                                        <p class="text-stone-600 text-sm">Colaboradores fazem a picagem de ponto através do telemóvel ou terminal físico. Elimina o processo manual e reduz erros.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Geolocalização</h4>
+                                        <p class="text-stone-600 text-sm">Controlo de localização para garantir que a picagem é feita no local de trabalho correcto, especialmente importante para a parte fabril.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Gestão de Horários e Turnos</h4>
+                                        <p class="text-stone-600 text-sm">Configuração flexível de horários e turnos, adaptada às necessidades da produção fabril, com gestão de horas extraordinárias.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Relatórios Automáticos</h4>
+                                        <p class="text-stone-600 text-sm">Relatórios automáticos de assiduidade, horas trabalhadas, ausências e atrasos, prontos para integração com processamento de salários.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gestão de Formações Detalhada -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Módulo de Gestão de Formações</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Solução completa para eliminar o trabalho manual de gestão de formações:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Registo Automático</h4>
+                                        <p class="text-stone-600 text-sm">Colaboradores registam automaticamente as formações realizadas. Elimina a necessidade de alguém andar atrás das pessoas a perguntar.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Controlo de Formações Obrigatórias</h4>
+                                        <p class="text-stone-600 text-sm">Sistema identifica automaticamente quais formações são obrigatórias por cargo e alerta quando estão em falta.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Histórico Completo</h4>
+                                        <p class="text-stone-600 text-sm">Histórico completo de todas as formações por colaborador, com datas, certificados e validades. Elimina pagamentos indevidos por falta de registo.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Relatórios de Conformidade</h4>
+                                        <p class="text-stone-600 text-sm">Relatórios prontos para auditorias, mostrando conformidade com formações obrigatórias e identificando lacunas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Cronograma Executivo -->
+            <div id="tab-cronograma" class="tab-panel hidden">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Cronograma de Implementação</h3>
+                    <ol class="relative border-l border-stone-300">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Envio da Proposta</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Imediato</time>
+                            <p class="text-base font-normal text-stone-600">Envio da proposta detalhada com valores e funcionalidades por e-mail.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">2</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Análise e Apresentação Interna</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Conforme disponibilidade</time>
+                            <p class="text-base font-normal text-stone-600">Filipa e Márcio apresentam a proposta aos CEOs. Período para análise e aprovação interna.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">3</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Fechamento do Contrato</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Após aprovação</time>
+                            <p class="text-base font-normal text-stone-600">Assinatura do contrato e início da trilha de implementação com especialista dedicado.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">4</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Trilha de Implementação</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Conforme cronograma acordado</time>
+                            <p class="text-base font-normal text-stone-600">Implementação completa com especialista dedicado, incluindo: configuração de módulos, criação de processos, treinamentos para equipa de RH e gestores, e go-live.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">5</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Go-Live e Acompanhamento</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Pós-implementação</time>
+                            <p class="text-base font-normal text-stone-600">Acompanhamento contínuo com gerente de contas dedicado para garantir sucesso da implementação, suporte contínuo e ajustes conforme necessidade.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: PRÓXIMOS PASSOS -->
+        <section id="proximos-passos" class="scroll-mt-20">
+            <div class="p-8 rounded-2xl shadow-2xl text-center" style="background-color: var(--color-primary);">
+                <h2 class="text-3xl font-bold text-white mb-4">Próximos Passos</h2>
+                <p class="text-lg mb-6 max-w-3xl mx-auto" style="color: #f0f9ff;">
+                    Todos os detalhes e valores estão discriminados 
+                    para facilitar a aprovação interna.
+                </p>
+                
+                <!-- Card de Investimento -->
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                    <h3 class="text-base font-medium text-stone-500 mb-1">Investimento Mensal</h3>
+                    <p class="text-3xl font-bold" style="color: var(--color-primary);">€ 6.714,40</p>
+                    <p class="text-lg text-stone-700 mt-2">Módulo completo para 350 colaboradores</p>
+                    <p class="text-sm text-stone-600 mt-2">Inclui todos os módulos: assiduidade, recrutamento ilimitado, avaliação, formações e documentos</p>
+                </div>
+                
+                <!-- Pessoas Envolvidas -->
+                <div class="mt-6 text-white">
+                    <p class="text-sm mb-2">Pessoas envolvidas no processo:</p>
+                    <p class="text-sm">Filipa (Serviços Partilhados/Sistemas de Informações) • Márcio (Equipa de Programação) • Equipa de RH (2 pessoas) • CEOs • Marta (Factorial - Equipa Tiago/PDM)</p>
+                </div>
+                
+                <!-- Informações Adicionais -->
+                <div class="mt-6 text-white text-sm">                  
+                    <p class="mb-2">💡 Flexibilidade para crescimento e unidades no estrangeiro</p>
+                    <p>🚀 Solução completa para transformar o dia-a-dia em gestão organizada</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 mt-12 border-t border-stone-200">
+        <p class="text-sm text-stone-500">Proposta Confidencial | Factorial & Tiago Cunha Lda</p>
+    </footer>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // GRÁFICO DE CUSTOS
+            const currencyFormat = (val) => val.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+
+            const breakdownCtx = document.getElementById('priceBreakdownChart');
+            if (breakdownCtx) {
+                new Chart(breakdownCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Módulos por Colaborador (€ 6.160)', 'Recruitment (€ 554,40)'],
+                        datasets: [{
+                            label: 'Custo Mensal',
+                            data: [6160, 554.4],
+                            backgroundColor: ['#FF355E', '#07A2AD'],
+                            borderColor: ['#FF355E', '#07A2AD'],
+                            borderWidth: 2,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.label}: ${currencyFormat(context.parsed)}`
+                                }
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // TABS
+            const tabLinks = document.querySelectorAll('[data-tab-target]');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const target = document.querySelector(link.dataset.tabTarget);
+                    
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    
+                    if (target) {
+                        target.classList.remove('hidden');
+                    }
+                    
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // NAVEGAÇÃO E MENU MOBILE
+            const navLinks = document.querySelectorAll('[data-nav-link]');
+            const sections = document.querySelectorAll('section');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuButton) {
+                            mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                        }
+                    }
+                });
+            });
+
+            // Smooth scroll para links do hero
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href !== '') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerOffset = 80;
+                            const elementPosition = target.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // SCROLL SPY
+            const observerOptions = { 
+                root: null, 
+                rootMargin: '0px', 
+                threshold: 0.4 
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href');
+                            link.classList.toggle('active', href === `#${id}`);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
+
